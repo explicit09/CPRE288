@@ -13,9 +13,8 @@ int degrees_to_turn = 0;
 int clockwise = 0;
 int second_scan_smallest_index = 0;
 int store_small_obect = 0;
-char title[50];
 
-void autonomous(oi_t *sensor_data)
+void autonomous(void)
 {
 
     scan_ir_ping();
