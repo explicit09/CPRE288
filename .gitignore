@@ -12,3 +12,5 @@ build/
 *.out
 *.exe
 **/.vscode/tiva-build/
+/.ccs-final-mac/
+/.vscode/tasks.json

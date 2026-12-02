@@ -3,6 +3,7 @@
 #include "adc.h"
 #include "servo.h"
 #include "ping.h"
+#include "uart.h"
 
 void init(void)
 {

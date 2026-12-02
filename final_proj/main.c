@@ -1,16 +1,6 @@
 #include "common.h"
-#include "movement.h"
-#include "stdio.h"
-#include "math.h"
-#include "functions.h"
-#include "clean.h"
 #include "init.h"
-#include "scanner.h"
 #include "modes.h"
-#include "adc.h"
-#include "uart.h"
-//#include "music.h"
-
 
 int main(void)
 {
