@@ -6,7 +6,7 @@
 #include "adc.h"
 
 extern float ping_distance_cm[181];
-extern int ir_raw[181];
+int ir_raw[181];
 extern float ir_distance_cm[181];
 const int degrees_to_scan = 180;
 int i = 0;

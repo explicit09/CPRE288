@@ -6,6 +6,7 @@
 void print_to_putty(char message[]) 
 {
     int k;
+    uart_sendChar('\r');
     for (k = 0; k < strlen(message); k++)
     {
         uart_sendChar(message[k]);
@@ -18,6 +19,18 @@ void print_scan(char title[], float d[])
     int k;
 
     for (k = 0; k <  91; k++)
+    {
+        sprintf(message, "%d\t\t%.1f\n", k * 2, d[k]);
+        print_to_putty(message);
+    }
+}
+
+void print_scan_360(char title[], float d[])
+{
+    char message[50];
+    int k;
+
+    for (k = 0; k <  181; k++)
     {
         sprintf(message, "%d\t\t%.1f\n", k * 2, d[k]);
         print_to_putty(message);
@@ -82,7 +95,7 @@ void detect_objects(float distance[], float ping_distance_cm[], object_data *dat
             if (first >= 0)
                 add_object(ping_distance_cm, data, first, idx - 1);
 
-            if (diff <= -20 && distance[idx] < 300.0f)
+            if (diff <= -20 && distance[idx] < 60.0f)
                 first = idx;
             else
                 first = -1;
@@ -104,6 +117,23 @@ int find_smallest(object_data *data)
         }
     }
     return smallest;
+}
+
+int find_largest_object(object_data *data)
+{
+   int k, largest = 0;
+   double max;
+
+   for (k = 1; k <= data->object_count; k++)
+       {
+           if ((data->width[k] - 15.0) > 0 && (data->width[k] < 21.0))
+           {
+               max = data->width[k];
+               largest = k;
+           }
+       }
+       return largest;
+
 }
 
 void point_to_smallest_obj(int smallest_obj_angle)

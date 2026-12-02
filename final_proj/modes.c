@@ -7,12 +7,13 @@
 #include "adc.h"
 #include "uart.h"
 
-const int GO_MM = 15;
+const int GO_MM = 50;
 int clicked = 0;
 int degrees_to_turn = 0;
 int clockwise = 0;
-int second_scan_smallest_index = 0;
-int store_small_obect = 0;
+int second_scan_largest_index = 0;
+int largest_object_index = 0;
+char title[50];
 
 void scan_n_detect(void)
 {
@@ -20,6 +21,8 @@ void scan_n_detect(void)
     outlier_removal(ir_distance_cm);
     moving_average(ir_distance_cm);
     detect_objects(ir_distance_cm, ping_distance_cm, &detected_objects);
+    print_scan("Cleaned data\n", ir_distance_cm);
+    print_objects(&detected_objects);
 }
 
 void auto_move(oi_t *sensor_data)
@@ -31,23 +34,23 @@ void auto_move(oi_t *sensor_data)
         clicked -= 2;
     }
 
-    smallest_object_index = find_smallest(&detected_objects);
-    //point_to_smallest_obj(detected_objects.angle[smallest_object_index]);
+    largest_object_index = find_largest_object(&detected_objects);
+    //point_to_largest_obj(detected_objects.angle[largest_object_index]);
 
-    if (detected_objects.angle[smallest_object_index] > 90)
+    if (detected_objects.angle[largest_object_index] > 90)
     {
-        turn_anticlockwise(sensor_data, (detected_objects.angle[smallest_object_index] - 90));
+        turn_anticlockwise(sensor_data, (detected_objects.angle[largest_object_index] - 90));
     }
     
-    if (detected_objects.angle[smallest_object_index] < 90)
+    if (detected_objects.angle[largest_object_index] < 90)
     {
-        turn_clockwise(sensor_data, (90 - detected_objects.angle[smallest_object_index]));
+        turn_clockwise(sensor_data, (90 - detected_objects.angle[largest_object_index]));
     }
 
-    // clockwise = (detected_objects.angle[smallest_object_index] < 90);
-    // degrees_to_turn = 85 - detected_objects.angle[smallest_object_index];
+    // clockwise = (detected_objects.angle[largest_object_index] < 90);
+    // degrees_to_turn = 85 - detected_objects.angle[largest_object_index];
     // turn(sensor_data, fabs(degrees_to_turn), clockwise);
-    drive_mm(sensor_data, (detected_objects.distance_cm[smallest_object_index] - 12) * 10);
+    move_forward(sensor_data, (detected_objects.distance_cm[largest_object_index] - 12) * 10);
     uart_sendChar('f');
     uart_sendChar('\n');
 }
@@ -62,26 +65,27 @@ void manual_drive(oi_t *sensor_data, int letter)
 
     if (letter == 'w')
     {
-        drive_mm(sensor_data, GO_MM);
+        move_forward(sensor_data, GO_MM);
     }
     else if (letter == 's')
     {
-        drive_mm(sensor_data, -GO_MM);
+        move_forward(sensor_data, -GO_MM);
     }
     else if (letter == 'a')
     {
-        turn(sensor_data, 90, 0);
+        turn_anticlockwise(sensor_data, GO_MM);
     }
     else if (letter == 'd')
     {
-        turn(sensor_data, 90, 1);
+        turn_clockwise(sensor_data, GO_MM);
     }
-    else if (letter == 'c')
-    {
-        clockwise = (detected_objects.angle[smallest_object_index] < 90);
-        degrees_to_turn = 90 - detected_objects.angle[smallest_object_index];
-        turn(sensor_data, fabs(degrees_to_turn), clockwise);
-    }
+    // TODO
+//    else if (letter == 'c')
+//    {
+//        clockwise = (detected_objects.angle[largest_object_index] < 90);
+//        degrees_to_turn = 90 - detected_objects.angle[largest_object_index];
+//        //turn(sensor_data, fabs(degrees_to_turn), clockwise);  TODO
+//    }
     else if (letter == 'k')
     {
         correction(sensor_data, 150); // might actually be redundant since we have the auto correction at the start of the function
@@ -95,20 +99,23 @@ void manual_drive(oi_t *sensor_data, int letter)
 void scan_360(oi_t *sensor_data)
 {
     scan_ir_ping();
-    turn(sensor_data, 180, 1);
+    turn_anticlockwise(sensor_data, 180);
     second_scan_ir_ping();
     outlier_removal(ir_distance_cm);
     moving_average(ir_distance_cm);
     detect_objects(ir_distance_cm, ping_distance_cm, &detected_objects);
 
-    smallest_object_index = find_smallest(&detected_objects);
+    largest_object_index = find_largest_object(&detected_objects);
     
-    if (detected_objects.angle[smallest_object_index] < detected_objects.angle[second_scan_smallest_index])
+    if (detected_objects.angle[largest_object_index] < detected_objects.angle[second_scan_largest_index])
     {
-        point_to_smallest_obj(smallest_object_index);
+        point_to_smallest_obj(largest_object_index);
     }
     else
     {
-        point_to_smallest_obj(second_scan_smallest_index);
+        point_to_smallest_obj(second_scan_largest_index);
     }
+
+    print_scan_360("Cleaned data\n", ir_distance_cm);
+    print_objects(&detected_objects);
 }

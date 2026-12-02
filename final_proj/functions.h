@@ -18,5 +18,7 @@ void print_scan(char title[], float d[]);
 void print_objects(object_data *data);
 void detect_objects(float distance[], float ping_distance_cm[], object_data *data);
 void point_to_smallest_obj(int smallest_obj_angle);
+int find_largest_object(object_data *data);
+void print_scan_360(char title[], float d[]);
 
 #endif
