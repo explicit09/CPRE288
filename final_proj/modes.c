@@ -60,8 +60,27 @@ void manual_drive(oi_t *sensor_data, int letter)
     if (sensor_data->bumpLeft || sensor_data->bumpRight)
     {
         print_to_putty("ohh ohh I bumped!!!!!!!!!!!!!!!");
+        //music
+
         correction(sensor_data, 150);
     }
+
+    //if boundaries - color
+    //if holes - cliff
+
+    left = sensor_data->cliffLeftSignal;
+    right = sensor_data->cliffRightSignal;
+    front_left = sensor_data->cliffFrontLeftSignal;
+    front_right = sensor_data->cliffFrontRightSignal;
+
+    if (left < 150 || right < 150 || front_left < 150 || front_right < 150) //black -> edges of the hole
+    {
+        print_to_putty("detected a hole");
+        print_to_putty("front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+    }
+
+    if ()//white detection
+
 
     if (letter == 'w')
     {
