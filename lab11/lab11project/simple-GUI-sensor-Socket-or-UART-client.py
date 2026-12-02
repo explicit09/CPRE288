@@ -179,12 +179,16 @@ def socket_thread():
                         distance = []
                         angle_degrees = []
                         angle_radians = []
-                        for i in range(91):
-                                line = (cybot.readline())    # Split line into columns (by default delineates columns by whitespace)
-                                print(line)
-                                data = line.split()
-                                angle_degrees.append(float(data[0]))  # Column 0 holds the angle at which distance was measured
-                                distance.append(float(data[1])/100)
+                        for i in range(182):
+                                try:
+                                        line = (cybot.readline())    # Split line into columns (by default delineates columns by whitespace)
+                                        print(line)
+                                        data = line.split()
+                                        angle_degrees.append(float(data[0]))  # Column 0 holds the angle at which distance was measured
+                                        distance.append(float(data[1])/100)
+                                except:
+                                         line = (cybot.readline())    # Split line into columns (by default delineates columns by whitespace)
+                                        print(line)
                                 
                         angle_radians = np.deg2rad(angle_degrees)
                         
