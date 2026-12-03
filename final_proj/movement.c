@@ -29,7 +29,7 @@ void move_backward(oi_t *sensor, double distance)
     double sum = 0.0;
     oi_setWheels(-SPEED, -SPEED); // move BACKWARD; at SPEED mm/s
 
-    while ((sum > distance)) 
+    while ((fabs(sum) < distance)) //changed
     {
         oi_update(sensor);
         sum += sensor->distance;
@@ -69,14 +69,14 @@ void correction(oi_t *sensor, int turn_distance)
 {
     if (sensor->bumpLeft)
     {
-        move_backward(sensor, -150);
+        move_backward(sensor, 15);
         turn_clockwise(sensor, 90);
         move_forward(sensor, turn_distance);
         turn_anticlockwise(sensor, 90);
     }
     else
     {
-        move_backward(sensor, -150);
+        move_backward(sensor, 15); //changed this to +150
         turn_anticlockwise(sensor, 90);
         move_forward(sensor, turn_distance);
         turn_clockwise(sensor, 90);

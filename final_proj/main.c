@@ -22,7 +22,7 @@ int main(void)
         }
         else if (letter == 'm')
         {
-            scan_n_detect();
+            scan_n_detect(); //SCAN 180
         }
         else
         {
