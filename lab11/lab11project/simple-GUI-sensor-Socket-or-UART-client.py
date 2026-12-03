@@ -188,7 +188,7 @@ def socket_thread():
                                         distance.append(float(data[1])/100)
                                 except:
                                          line = (cybot.readline())    # Split line into columns (by default delineates columns by whitespace)
-                                        print(line)
+                                         print(line)
                                 
                         angle_radians = np.deg2rad(angle_degrees)
                         
@@ -214,7 +214,7 @@ def socket_thread():
 
                               
 
-                '''else:                
+                else:                
                         print("Waiting for server reply\n")
                         #rx_message = cybot.readline()      # Wait for a message, readline expects message to end with "\n"
                         print("Got a message from server: " + rx_message.decode() + "\n") # Convert message from bytes to String (i.e., decode)'''

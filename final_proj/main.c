@@ -14,12 +14,13 @@ int main(void)
     while (1)
     {
         letter = uart_receive();
+        uart_sendChar(letter);
 
         if (letter == 'p')
         {
             scan_360(sensor_data);
         }
-        else if (letter == 'l')
+        else if (letter == 'm')
         {
             scan_n_detect();
         }

@@ -17,7 +17,7 @@ void TIMER3B_Handler(void)
     if (TIMER3_MIS_R & 0x400)
     {
         TIMER3_ICR_R = 0x400;
-        unsigned int timestamp = TIMER3_TBR_R & 0xFFFFFF;
+        unsigned int timestamp = TIMER3_TBR_R & 0x00FFFF;
 
         if (state == LOW)
         {

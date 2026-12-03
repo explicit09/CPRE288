@@ -7,8 +7,9 @@
 #include "adc.h"
 #include "uart.h"
 #include "music.h"
+const int GO_MMf = 50;
 
-const int GO_MM = 50;
+const int GO_MM = 5;
 int clicked = 0;
 int degrees_to_turn = 0;
 int clockwise = 0;
@@ -61,9 +62,11 @@ void manual_drive(oi_t *sensor_data, int letter)
 {
     int left, right, front_right, front_left;
     unsigned char rickrollNumNotes;
-    unsigned char rickrollNotes[11];
-    unsigned char rickrollDuration[11];
+    unsigned char rickrollNotes[11] = { 53, 55, 48, 55, 57, 60, 58, 57, 53,55, 48 };
+    unsigned char rickrollDuration[11] = { 48, 64, 16, 48, 48, 8, 8, 8, 48,64, 64 };
 
+    char text1[100];
+    char text2[100];
 
     if (sensor_data->bumpLeft || sensor_data->bumpRight)
     {
@@ -71,8 +74,6 @@ void manual_drive(oi_t *sensor_data, int letter)
 
         //adding the Rickroll music
         rickrollNumNotes = 11;
-        rickrollNotes[11] = { 53, 55, 48, 55, 57, 60, 58, 57, 53,55, 48 };
-        rickrollDuration[11] = { 48, 64, 16, 48, 48, 8, 8, 8, 48,64, 64 };
         oi_loadSong(0, rickrollNumNotes, rickrollNotes, rickrollDuration);
 
         correction(sensor_data, 150);
@@ -89,25 +90,27 @@ void manual_drive(oi_t *sensor_data, int letter)
     if (left < 150 || right < 150 || front_left < 150 || front_right < 150) //black -> edges of the hole
     {
         print_to_putty("detected a hole");
-        print_to_putty("front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        sprintf(text1, "front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        print_to_putty(text1);
         oi_setWheels(0, 0);
     }
 
     if (left > 2500 || right > 2500 || front_left > 2500 || front_right > 2500  ) //white detection (outer boundary)
     {
         print_to_putty ("hit outer boundry");
-        print_to_putty("front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        sprintf(text1, "front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        print_to_putty(text2);
         oi_setWheels(0, 0);
     }
 
 
     if (letter == 'w')
     {
-        move_forward(sensor_data, GO_MM);
+        move_forward(sensor_data, GO_MMf);
     }
     else if (letter == 's')
     {
-        move_forward(sensor_data, -GO_MM);
+        move_backward(sensor_data, GO_MM);
     }
     else if (letter == 'a')
     {
@@ -139,6 +142,8 @@ void scan_360(oi_t *sensor_data)
     scan_ir_ping();
     turn_anticlockwise(sensor_data, 180);
     second_scan_ir_ping();
+    turn_anticlockwise(sensor_data, 180);
+    TIMER1_TBMATCHR_R = 0xCF00;
     outlier_removal(ir_distance_cm);
     moving_average(ir_distance_cm);
     detect_objects(ir_distance_cm, ping_distance_cm, &detected_objects);

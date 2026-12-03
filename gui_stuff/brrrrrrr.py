@@ -57,6 +57,10 @@ def main():
         move_command_Button.pack() 
 
         # Cybot move-backward command Button
+        move_command_Button = tk.Button(text ="360 Scan", command = scan_360)
+        move_command_Button.pack()
+        
+        # Cybot move-backward command Button
         move_command_Button = tk.Button(text ="Left", command = send_move_left)
         move_command_Button.pack() 
 
@@ -83,11 +87,16 @@ def send_quit():
 # Scan Button action.  Tells the client to send a scan request to the Cybot
 def send_scan():
         global gui_send_message # Command that the GUI has requested sent to the Cybot
-        gui_send_message = "h\n"   # Update the message for the Client to send
+        gui_send_message = "m\n"   # Update the message for the Client to send
 
 def send_auto_move():
         global gui_send_message 
         gui_send_message = "H\n"   
+
+def scan_360():
+        global gui_send_message 
+        gui_send_message = "p\n"   
+
 
 def send_move_forward():
         global gui_send_message 
@@ -134,12 +143,12 @@ def socket_thread():
 
         # Send some text: Either 1) Choose "Hello" or 2) have the user enter text to send
         send_message = "Hello\n"                            # 1) Hard code message to "Hello", or
-        # send_message = input("Enter a message:") + '\n'   # 2) Have user enter text
+        send_message = input("Enter a message:") + '\n'   # 2) Have user enter text
         gui_send_message = "wait\n"  # Initialize GUI command message to wait                                
 
         cybot.write(send_message.encode()) # Convert String to bytes (i.e., encode), and send data to the server
 
-        print("Sent to server: " + send_message) 
+        #print("Sent to server: " + send_message) 
 
         # Send messges to server until user sends "quit"
         while send_message != 'quit\n':
@@ -149,13 +158,13 @@ def socket_thread():
                 Last_command_Label.config(text = command_display)  
         
                 # Check if a sensor scan command has been sent
-                if  (send_message == "h\n"):
+                if  (send_message == "m\n"):
 
                         angle_degrees = []
                         angle_radians = []
                         distance = []
                         
-                        print("Requested Sensor scan from Cybot:\n")
+                        #print("Requested Sensor scan from Cybot:\n")
                         rx_message = bytearray(1) # Initialize a byte array
 
                         # Create or overwrite existing sensor scan data file
@@ -179,7 +188,7 @@ def socket_thread():
                                         continue
                                 angle_degrees.append(float(data[0].decode()))  # Column 0 holds the angle at which distance was measured
                                 distance.append(float(data[1].decode()))       # Column 1 holds the distance that was measured at a given angle
-                                print(rx_message.decode()) # Convert message from bytes to String (i.e., decode), then print
+                                #print(rx_message.decode()) # Convert message from bytes to String (i.e., decode), then print
 
                         file_object.close() # Important to close file once you are done with it!!         
 
@@ -209,9 +218,9 @@ def socket_thread():
                         plt.show()                 
 
                 else:                
-                        print("Waiting for server reply\n")
+                        #print("Waiting for server reply\n")
                         rx_message = cybot.readline()      # Wait for a message, readline expects message to end with "\n"
-                        print("Got a message from server: " + rx_message.decode() + "\n") # Convert message from bytes to String (i.e., decode)
+                        #print("Got a message from server: " + rx_message.decode() + "\n") # Convert message from bytes to String (i.e., decode)
 
 
                 # Choose either: 1) Idle wait, or 2) Request a periodic status update from the Cybot
@@ -223,10 +232,10 @@ def socket_thread():
                 # 2) Request a periodic Status update from the Cybot:
                 # every .1 seconds if GUI has not requested to send a new command
                 #time.sleep(.1)
-                #if(gui_send_message == "wait\n"):   # GUI has not requested a new command
-                #        send_message = "status\n"   # Request a status update from the Cybot
-                #else:
-                #        send_message = gui_send_message  # GUI has requested a new command
+                if(gui_send_message == "wait\n"):   # GUI has not requested a new command
+                        send_message = "status\n"   # Request a status update from the Cybot
+                else:
+                        send_message = gui_send_message  # GUI has requested a new command
 
                 gui_send_message = "wait\n"  # Reset gui command message request to wait                        
 
