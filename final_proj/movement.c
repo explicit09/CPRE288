@@ -8,6 +8,8 @@ bool bumped(oi_t *sensor)
     return sensor->bumpLeft || sensor->bumpRight;
 }
 
+
+
 void move_forward(oi_t *sensor, double distance)
 {
     double sum = 0.0;

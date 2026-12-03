@@ -6,6 +6,7 @@
 #include "open_interface.h"
 #include "adc.h"
 #include "uart.h"
+#include "music.h"
 
 const int GO_MM = 50;
 int clicked = 0;
@@ -55,17 +56,29 @@ void auto_move(oi_t *sensor_data)
     uart_sendChar('\n');
 }
 
+//-------------------------------------------------------------------------------------------------------
 void manual_drive(oi_t *sensor_data, int letter)
 {
+    int left, right, front_right, front_left;
+    unsigned char rickrollNumNotes;
+    unsigned char rickrollNotes[11];
+    unsigned char rickrollDuration[11];
+
+
     if (sensor_data->bumpLeft || sensor_data->bumpRight)
     {
         print_to_putty("ohh ohh I bumped!!!!!!!!!!!!!!!");
-        //music
+
+        //adding the Rickroll music
+        rickrollNumNotes = 11;
+        rickrollNotes[11] = { 53, 55, 48, 55, 57, 60, 58, 57, 53,55, 48 };
+        rickrollDuration[11] = { 48, 64, 16, 48, 48, 8, 8, 8, 48,64, 64 };
+        oi_loadSong(0, rickrollNumNotes, rickrollNotes, rickrollDuration);
 
         correction(sensor_data, 150);
     }
 
-    //if boundaries - color
+    //if boundaries - color -DONE
     //if holes - cliff
 
     left = sensor_data->cliffLeftSignal;
@@ -77,9 +90,15 @@ void manual_drive(oi_t *sensor_data, int letter)
     {
         print_to_putty("detected a hole");
         print_to_putty("front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        oi_setWheels(0, 0);
     }
 
-    if ()//white detection
+    if (left > 2500 || right > 2500 || front_left > 2500 || front_right > 2500  ) //white detection (outer boundary)
+    {
+        print_to_putty ("hit outer boundry");
+        print_to_putty("front left: %d, front right: %d left: %d right: %d", front_left, front_right, left, right);
+        oi_setWheels(0, 0);
+    }
 
 
     if (letter == 'w')
