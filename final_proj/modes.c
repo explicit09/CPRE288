@@ -145,13 +145,14 @@ void scan_360(oi_t *sensor_data)
 
     largest_object_index = find_largest_object(&detected_objects);
     
-    if (detected_objects.angle[largest_object_index] < detected_objects.angle[second_scan_largest_index])
+    if (detected_objects.angle[largest_object_index] > 90)
     {
-        point_to_smallest_obj(largest_object_index);
+        turn_clockwise(sensor_data, (detected_objects.angle[largest_object_index] - 90));
     }
-    else
+    
+    if (detected_objects.angle[largest_object_index] < 90)
     {
-        point_to_smallest_obj(second_scan_largest_index);
+        turn_anticlockwise(sensor_data, (90 - detected_objects.angle[largest_object_index]));
     }
 
     print_scan_360("Cleaned data\n", ir_distance_cm);
