@@ -20,5 +20,6 @@ void detect_objects(float distance[], float ping_distance_cm[], object_data *dat
 void point_to_smallest_obj(int smallest_obj_angle);
 int find_largest_object(object_data *data);
 void print_scan_360(char title[], float d[]);
+void point_to_largest_obj(int largest_obj_angle);
 
 #endif

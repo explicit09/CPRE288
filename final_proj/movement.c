@@ -22,7 +22,15 @@ bool bumped(oi_t *sensor)
 #include <inc/tm4c123gh6pm.h>
 #include "lcd.h"
 #include "open_interface.h"
+#include "music.h"
 int r = 0;
+
+unsigned char rockNumNotes = 14;
+unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89,
+                                97, 106, 115, 125 };;
+unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
+                                   3, 2, 2 };
+
 
 void cliff(oi_t *sensor_data){
     int left, right, front_right, front_left;
@@ -35,7 +43,7 @@ void cliff(oi_t *sensor_data){
 
         if (left < 150 || right < 150 || front_left < 150 || front_right < 150) //black -> edges of the hole
         {
-            uart_sendStr("detected a hole");
+            uart_sendStr("detected a hole\n");
             sprintf(text1, "front left: %d, front right: %d left: %d right: %d\n", front_left, front_right, left, right);
             uart_sendStr(text1);
             oi_setWheels(0, 0);
@@ -44,7 +52,7 @@ void cliff(oi_t *sensor_data){
 
         if (left > 2500 || right > 2500 || front_left > 2500 || front_right > 2500  ) //white detection (outer boundary)
         {
-            uart_sendStr("hit outer boundry");
+            uart_sendStr("hit outer boundry\n");
             sprintf(text1, "front left: %d, front right: %d left: %d right: %d\n", front_left, front_right, left, right);
             uart_sendStr(text1);
             oi_setWheels(0, 0);
@@ -114,17 +122,36 @@ void turn_anticlockwise(oi_t *sensor, int degrees)
 
 //correction function will need to be corrected to match final ground logic
 */
+
+
 void correction(oi_t *sensor, int turn_distance)
 {
     if (sensor->bumpLeft)
     {
+
+        //making rocks falling sound
+        unsigned char rockNumNotes = 14;
+        unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89,
+                                        97, 106, 115, 125 };
+        unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
+                                           3, 2, 2 };
+        oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+
         move_backwards(sensor, 15);
         //turn_clockwise(sensor, 90);
-       // move_forward(sensor, turn_distance);
+        // move_forward(sensor, turn_distance);
         //turn_anticlockwise(sensor, 90);
     }
     else
     {
+        //making rocks falling sound
+        unsigned char rockNumNotes = 14;
+        unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89,
+                                        97, 106, 115, 125 };
+        unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
+                                           3, 2, 2 };
+        oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+
         move_backwards(sensor, 15); //changed this to +150
         //turn_anticlockwise(sensor, 90);
        // move_forward(sensor, turn_distance);
@@ -181,19 +208,26 @@ void move_forward(oi_t *sensor, int centimeters){
     while (sum < centimeters && r ==0) {
         oi_update(sensor);
         if(sensor->bumpLeft){
+            oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+
             move_backwards(sensor,75);
 //            turn_clockwise(sensor,86);
 //            move_forward1(sensor,100);
 //            turn_anticlockwise(sensor,86);
             uart_sendStr("hit an object with the left bumper\n");
+
             return;
+
         }else if(sensor->bumpRight){
+            oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+
             move_backwards(sensor,75);
 //            turn_anticlockwise(sensor,86);
 //            move_forward1(sensor,100);
 //            turn_clockwise(sensor,86);
             uart_sendStr("hit an object with the right bumper\n");
             return;
+
         }else if(sensor->bumpLeft && sensor->bumpRight){
             move_backwards(sensor,75);
 //            turn_clockwise(sensor,86);
@@ -250,12 +284,7 @@ void object(){
 
 
 
-
-
-
         }
-
-
 
         oi_setWheels(0, 0);
        oi_free(sensor_data);

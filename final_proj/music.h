@@ -1,7 +1,10 @@
-#define RICK_ROLL			0
-#define IMERPIAL_MARCH 		1
-#define MARIO_UNDERWORLD	3
-#define MARIO_UNDERWATER	7
+#define RICK_ROLL           0
+//#define IMERPIAL_MARCH    1
+//#define MARIO_UNDERWORLD  3
+//#define MARIO_UNDERWATER  7
+#define BATS                1
+#define ROCKS               3
+#define HELP                7
 
 
 #warning "Make sure the open interface has been initialized before calling load_songs()." // you may delete this warning

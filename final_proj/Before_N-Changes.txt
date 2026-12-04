@@ -1,0 +1,74 @@
+//adding the new songs to music.c and music.h 
+
+
+
+
+//old music.c
+
+
+#include "open_interface.h"
+#include "music.h"
+
+/// Load three songs onto the iRobot
+/**
+ * Before calling this method, be sure to initialize the open interface by calling:
+ *
+ *   oi_t* sensor = oi_alloc();
+ *   oi_init(sensor); 
+ *
+ */
+void load_songs() {
+
+	// Notes: oi_load_song takes four arguments
+	// arg1 - an integer from 0 to 16 identifying this song
+	// arg2 - an integer that indicates the number of notes in the song (if greater than 16, it will consume the next song index's storage space)
+	// arg3 - an array of integers representing the midi note values (example: 60 = C, 61 = C sharp)
+	// arg4 - an array of integers representing the duration of each note (in 1/64ths of a second)
+	// 
+	// For a note sheet, see page 12 of the iRobot Creat Open Interface datasheet
+
+	unsigned char rickrollNumNotes = 11;
+	unsigned char rickrollNotes[11]    = {53, 55, 48, 55, 57, 60, 58, 57, 53, 55, 48};
+	unsigned char rickrollDuration[11] = {48, 64, 16, 48, 48, 8,  8,  8,  48, 64, 64};
+	oi_loadSong(RICK_ROLL, rickrollNumNotes, rickrollNotes, rickrollDuration);
+	
+}
+
+
+
+
+old music.h
+
+#define RICK_ROLL			0
+#define IMERPIAL_MARCH 		1
+#define MARIO_UNDERWORLD	3
+#define MARIO_UNDERWATER	7
+
+
+#warning "Make sure the open interface has been initialized before calling load_songs()." // you may delete this warning
+/// Loads some songs over the open interface
+void load_songs();
+
+
+
+//in movement.c correction code changes to have sound 
+
+//just added these lines (if they were deleted the code would be the same )
+//making rocks falling sound
+        unsigned char rockNumNotes = 14;
+        unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89,
+                                        97, 106, 115, 125 };
+        unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
+                                           3, 2, 2 };
+        oi_loadSong(ROCKS, rockNumNotes, rockNotes, rockDuration);
+
+
+
+///in functions.c added a point to largest object 
+
+void point_to_largest_obj(int largest_obj_angle)
+{
+    servo_move(largest_obj_angle);
+}
+
+also Added it to function.h 

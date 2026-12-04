@@ -145,3 +145,12 @@ void point_to_smallest_obj(int smallest_obj_angle)
 {
     servo_move(smallest_obj_angle);
 }
+
+
+//N-->adding point to largest object
+
+void point_to_largest_obj(int largest_obj_angle)
+{
+    servo_move(largest_obj_angle);
+}
+
