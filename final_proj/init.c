@@ -10,7 +10,7 @@ void init(void)
     timer_init();
     lcd_init();
     uart_init();
-    uart_interrupt();
+    //uart_interrupt();
 
     adc_init();
     servo_init();

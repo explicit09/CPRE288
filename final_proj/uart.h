@@ -3,6 +3,7 @@
 
 #include "Timer.h"
 #include <inc/tm4c123gh6pm.h>
+#include "string.h"
 
 extern volatile char c;
 extern volatile int flag;

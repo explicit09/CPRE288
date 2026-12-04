@@ -3,7 +3,7 @@
 #include "math.h"
 #include "servo.h"
 
-void print_to_putty(char message[]) 
+void print_to_putty(char message[])
 {
     int k;
     uart_sendChar('\r');
@@ -17,11 +17,14 @@ void print_scan(char title[], float d[])
 {
     char message[50];
     int k;
+    sprintf(message, "\n");
+    uart_sendStr(message); // new 4:04 PM
+
 
     for (k = 0; k <  91; k++)
     {
         sprintf(message, "%d\t\t%.1f\n", k * 2, d[k]);
-        print_to_putty(message);
+        uart_sendStr(message);
     }
 }
 
@@ -33,7 +36,7 @@ void print_scan_360(char title[], float d[])
     for (k = 0; k <  181; k++)
     {
         sprintf(message, "%d\t\t%.1f\n", k * 2, d[k]);
-        print_to_putty(message);
+        uart_sendStr(message);
     }
 }
 
@@ -42,12 +45,12 @@ void print_objects(object_data *data)
     char message[50];
     int k;
 
-    print_to_putty("Object#\tAngle\tDistance\tWidth\n");
+    uart_sendStr("Object#\tAngle\tDistance\tWidth\n");
     for (k = 1; k <= data->object_count; k++)
     {
-        sprintf(message, "%d\t%d\t%.1f\t\t%.1f\n", k, data->angle[k],
+        sprintf(message, "object:%d\t%d\t%.1f\t\t%.1f\n", k, data->angle[k],
                 data->distance_cm[k], data->width[k]);
-        print_to_putty(message);
+        uart_sendStr(message);
     }
 }
 
@@ -92,13 +95,15 @@ void detect_objects(float distance[], float ping_distance_cm[], object_data *dat
 
         if (diff <= -20 || diff >= 20)
         {
-            if (first >= 0)
-                add_object(ping_distance_cm, data, first, idx - 1);
 
-            if (diff <= -20 && distance[idx] < 60.0f)
+            if (first >= 0) add_object(ping_distance_cm, data, first, idx - 1);
+
+            if (diff <= -20 && distance[idx] <= 60.0)
                 first = idx;
             else
                 first = -1;
+
+
         }
     }
 }

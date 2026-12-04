@@ -1,4 +1,5 @@
 #include "uart.h"
+#include "string.h"
 
 void uart_init(void)
 {
@@ -34,6 +35,12 @@ void uart_sendChar(char data)
     } ///// Waiting as long as FIFO is full
     UART1_DR_R = data;
 }
+
+//void uart_sendChar_non(char data)
+//{ // to send 1 char over UART1
+//
+//    UART1_DR_R = data;
+//}
 
 char uart_receive(void)
 {
@@ -81,3 +88,4 @@ void uart_sendStr(const char *data)
         uart_sendChar(data[i]);
     }
 }
+

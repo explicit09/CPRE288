@@ -15,6 +15,7 @@ int avg = 0;
 
 void scan_ir_ping(void)
 {
+
     for (i = 0; i <= degrees_to_scan; i += 2)
     {
         servo_move(i);
@@ -30,6 +31,7 @@ void scan_ir_ping(void)
         ir_raw[i / 2] = sum / 3;
         ir_distance_cm[i / 2] = 50316.8052 * pow(ir_raw[i / 2], -1.06489);
     }
+    TIMER1_TBMATCHR_R = 0xD060;
 }
 
 void second_scan_ir_ping(void)
@@ -49,6 +51,7 @@ void second_scan_ir_ping(void)
         ir_raw[(i + 180) / 2] = sum / 3;
         ir_distance_cm[(i + 180) / 2] = 50316.8052 * pow(ir_raw[(i + 180) / 2], -1.06489);
     }
+    TIMER1_TBMATCHR_R = 0xD060;
 }
 
 void scan_ping(void)

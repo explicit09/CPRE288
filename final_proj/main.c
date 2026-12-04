@@ -2,8 +2,7 @@
 #include "init.h"
 #include "modes.h"
 
-int main(void)
-{
+int main(void){
     init();
 
     oi_t *sensor_data = oi_alloc();
@@ -14,19 +13,28 @@ int main(void)
     while (1)
     {
         letter = uart_receive();
-        uart_sendChar(letter);
+        //uart_sendChar(letter);
+        uart_sendStr("\n");
 
         if (letter == 'p')
         {
             scan_360(sensor_data);
+            uart_sendStr("end\n");
         }
         else if (letter == 'm')
         {
             scan_n_detect(); //SCAN 180
+            uart_sendStr("end\n");
+
+
+
         }
         else
         {
             manual_drive(sensor_data, letter);
+            //adding the snedchar back
+           // uart_sendChar('f');
+            //uart_sendChar('\n');
         }
 
     }
