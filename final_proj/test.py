@@ -86,7 +86,7 @@ def left_90():
 
 def right_180():
     global gui_send_message
-    gui_send_message = "e\n"
+    gui_send_message = "g\n"
 
 def left_180():
     global gui_send_message
@@ -183,7 +183,7 @@ def socket_thread():
             rx_message = cybot_stream.readline()      # Wait for a message, readline expects message to end with "\n"
             print("Got a message from server: " + rx_message.decode() + "\n") # Convert message from bytes to String (i.e., decode)
 
-            if send_message in ("w\n", "s\n", "a\n", "d\n"):
+            if send_message in ("w\n", "s\n", "a\n", "d\n", "b\n", "c\n", "g\n", "f\n", "r\n"):
                 while rx_message.decode().strip() != "end":
                     rx_message = cybot_stream.readline()
                     if not rx_message:
@@ -198,6 +198,16 @@ def socket_thread():
                     window.after(0, cybot.left, 5.625)
                 elif send_message == "d\n":
                     window.after(0, cybot.right, 5.625)
+                elif send_message == "b\n":
+                    window.after(0, cybot.right, 90)
+                elif send_message == "c\n":
+                    window.after(0, cybot.left, 90)
+                elif send_message == "g\n":
+                    window.after(0, cybot.right, 180)
+                elif send_message == "f\n":
+                    window.after(0, cybot.left, 180)
+                elif send_message == "r\n":
+                    window.after(0, cybot.right, 0)
 
         # Choose either: 1) Idle wait, or 2) Request a periodic status update from the Cybot
         # 1) Idle wait: for gui_send_message to be updated by the GUI

@@ -21,7 +21,7 @@ void servo_init(void)
     TIMER1_TBPR_R = 0x04;
     TIMER1_TBILR_R = 0xEF53;
     TIMER1_TBPMR_R = 0x04;
-    TIMER1_TBMATCHR_R = 0xD660;
+    TIMER1_TBMATCHR_R = 0xD600;
 
     TIMER1_CTL_R &= ~0x4000;
     TIMER1_CTL_R |= 0x100; // enables Timer 1B
@@ -30,5 +30,5 @@ void servo_init(void)
 void servo_move(int degrees)
 {
     // Calculate match value for desired positionss
-    TIMER1_TBMATCHR_R = 0xD660 - (155 * degrees);
+    TIMER1_TBMATCHR_R = 0xD600 - (155 * degrees);
 }

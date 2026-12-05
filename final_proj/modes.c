@@ -125,6 +125,32 @@ void manual_drive(oi_t *sensor_data, int letter)
     {
         correction(sensor_data, 150); // might actually be redundant since we have the auto correction at the start of the function
     }
+    else if (letter == 'b') //move 90 right
+    {
+        turn_clockwise(sensor_data, 90);
+        //uart_sendStr("move right 90 degrees\n");
+        uart_sendStr("end\n");
+    }
+    else if (letter == 'c') //move 90 left
+    {
+        turn_anticlockwise(sensor_data, 90);
+        //uart_sendStr("move left 90 degrees\n");
+        uart_sendStr("end\n");
+    }
+
+    else if (letter == 'g') //move 180 right
+    {
+        turn_clockwise(sensor_data, 180);
+        //uart_sendStr("move right 180 degrees\n");
+        uart_sendStr("end\n");
+    }
+
+    else if (letter == 'f') //move 180 left
+    {
+        turn_anticlockwise(sensor_data, 180);
+        //uart_sendStr("move left 180 degrees\n");
+        uart_sendStr("end\n");
+    }
   /*  else
     {
         oi_setWheels(0, 0);

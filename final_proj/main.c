@@ -2,7 +2,7 @@
 #include "init.h"
 #include "modes.h"
 #include "servo.h"
-#include "movement.h"
+
 
 int main(void){
     init();
@@ -21,13 +21,13 @@ int main(void){
         if (letter == 'p')
         {
             scan_360(sensor_data);
-            uart_sendStr("scanned 360\n");
+            //uart_sendStr("scanned 360\n");
             uart_sendStr("end\n");
         }
         else if (letter == 'm')
         {
             scan_n_detect(); //SCAN 180
-            uart_sendStr("scanned 180\n");
+            //uart_sendStr("scanned 180\n");
             uart_sendStr("end\n");
 
         }
@@ -35,7 +35,7 @@ int main(void){
         else if (letter == 'r') //to turn the servo to the biggest obj = 90 deg
         {
             servo_move(90);
-            uart_sendStr("point the servo to biggest object\n");
+            //uart_sendStr("point the servo to biggest object\n");
             uart_sendStr("end\n");
         }
 
@@ -44,32 +44,7 @@ int main(void){
 //
 //        }
 
-        else if (letter == 'b') //move 90 right
-        {
-            turn_clockwise(sensor_data, 90);
-            uart_sendStr("move right 90 degrees\n");
-            uart_sendStr("end\n");
-        }
-        else if (letter == 'c') //move 90 left
-        {
-            turn_anticlockwise(sensor_data, 90);
-            uart_sendStr("move left 90 degrees\n");
-            uart_sendStr("end\n");
-        }
 
-        else if (letter == 'e') //move 180 right
-        {
-            turn_clockwise(sensor_data, 180);
-            uart_sendStr("move right 180 degrees\n");
-            uart_sendStr("end\n");
-        }
-
-        else if (letter == 'f') //move 180 left
-        {
-            turn_anticlockwise(sensor_data, 180);
-            uart_sendStr("move left 180 degrees\n");
-            uart_sendStr("end\n");
-        }
 
         else
         {
