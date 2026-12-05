@@ -38,6 +38,10 @@ def main():
     tk.Button(text="Scan 180", command=scan_180).pack()
     tk.Button(text="Scan 360", command=scan_360).pack()
     tk.Button(text="Point the servo", command=point_servo).pack()
+    tk.Button(text="Right 90", command=right_90).pack()
+    tk.Button(text="Left 90", command=left_90).pack()
+    tk.Button(text="Right 180", command=right_180).pack()
+    tk.Button(text="Left 180", command=left_180).pack()
 
     my_thread = threading.Thread(target=socket_thread) # Creat the thread
     my_thread.start()
@@ -71,6 +75,22 @@ def scan_360():
 def point_servo():
     global gui_send_message
     gui_send_message = "r\n"
+
+def right_90():
+    global gui_send_message
+    gui_send_message = "b\n"
+
+def left_90():
+    global gui_send_message
+    gui_send_message = "c\n"
+
+def right_180():
+    global gui_send_message
+    gui_send_message = "e\n"
+
+def left_180():
+    global gui_send_message
+    gui_send_message = "f\n"
 
     
 def plot_graph(cybot_stream, scan_deg):

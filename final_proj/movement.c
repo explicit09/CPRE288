@@ -54,16 +54,16 @@ void cliff(oi_t *sensor_data){
             r = 1;
         }
 
-        if (left > 2500 || right > 2500 || front_left > 2500 || front_right > 2500  ) //white detection (outer boundary)
+        if (left > 2580 || right > 2580 || front_left > 2580 || front_right > 2580  ) //white detection (outer boundary)
         {
             uart_sendStr("hit outer boundry\n");
             sprintf(text1, "front left: %d, front right: %d left: %d right: %d\n", front_left, front_right, left, right);
             uart_sendStr(text1);
 
-            if(left > 2500) uart_sendStr("boundary to left\n");
-            if(right > 2500) uart_sendStr("boundary to right\n");
-            if(front_left  > 2500) uart_sendStr("boundary to the front left\n");
-            if(front_right  > 2500) uart_sendStr("boundary to the front right\n");
+            if(left > 2580) uart_sendStr("boundary to left\n");
+            if(right > 2580) uart_sendStr("boundary to right\n");
+            if(front_left  > 2580) uart_sendStr("boundary to the front left\n");
+            if(front_right  > 2580) uart_sendStr("boundary to the front right\n");
 
             oi_setWheels(0, 0);
             r = 1;
