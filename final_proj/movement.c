@@ -146,7 +146,7 @@ void correction(oi_t *sensor, int turn_distance)
         unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
                                            3, 2, 2 };
         oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
-
+        oi_play_song(3); 
         //move_backwards(sensor, 15);
         //turn_clockwise(sensor, 90);
         // move_forward(sensor, turn_distance);
@@ -163,8 +163,9 @@ void correction(oi_t *sensor, int turn_distance)
         unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
                                            3, 2, 2 };
         oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+        oi_play_song(3);
 
-        move_backwards(sensor, 15); //changed this to +150
+        // move_backwards(sensor, 15); //changed this to +150
         //turn_anticlockwise(sensor, 90);
        // move_forward(sensor, turn_distance);
        // turn_clockwise(sensor, 90);
@@ -221,6 +222,7 @@ void move_forward(oi_t *sensor, int centimeters){
         oi_update(sensor);
         if(sensor->bumpLeft){
             oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+            oi_play_song(3);
 
 //            move_backwards(sensor,75);
 //            turn_clockwise(sensor,86);
@@ -233,6 +235,7 @@ void move_forward(oi_t *sensor, int centimeters){
 
         }else if(sensor->bumpRight){
             oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
+            oi_play_song(3);
 
             //move_backwards(sensor,75);
 //            turn_anticlockwise(sensor,86);
