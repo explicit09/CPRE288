@@ -26,10 +26,8 @@ bool bumped(oi_t *sensor)
 int r = 0;
 
 unsigned char rockNumNotes = 14;
-unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89,
-                                97, 106, 115, 125 };;
-unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4,
-                                   3, 2, 2 };
+unsigned char rockNotes[14] = { 31, 35, 41, 48, 56, 63, 67, 74, 81, 89, 97, 106, 115, 125 };
+unsigned char rockDuration[14] = { 16, 14, 12, 10, 8, 8, 6, 6, 5, 4, 4, 3, 2, 2 };
 
 
 void cliff(oi_t *sensor_data){
@@ -46,6 +44,12 @@ void cliff(oi_t *sensor_data){
             uart_sendStr("detected a hole\n");
             sprintf(text1, "front left: %d, front right: %d left: %d right: %d\n", front_left, front_right, left, right);
             uart_sendStr(text1);
+
+            if(left < 150) uart_sendStr("hole to left\n");
+            if(right < 150) uart_sendStr("hole to right\n");
+            if(front_left < 150) uart_sendStr("hole to the front left\n");
+            if(front_right < 150) uart_sendStr("hole to the front right\n");
+
             oi_setWheels(0, 0);
             r = 1;
         }
@@ -55,6 +59,12 @@ void cliff(oi_t *sensor_data){
             uart_sendStr("hit outer boundry\n");
             sprintf(text1, "front left: %d, front right: %d left: %d right: %d\n", front_left, front_right, left, right);
             uart_sendStr(text1);
+
+            if(left > 2500) uart_sendStr("boundary to left\n");
+            if(right > 2500) uart_sendStr("boundary to right\n");
+            if(front_left  > 2500) uart_sendStr("boundary to the front left\n");
+            if(front_right  > 2500) uart_sendStr("boundary to the front right\n");
+
             oi_setWheels(0, 0);
             r = 1;
         }
@@ -137,10 +147,12 @@ void correction(oi_t *sensor, int turn_distance)
                                            3, 2, 2 };
         oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
 
-        move_backwards(sensor, 15);
+        //move_backwards(sensor, 15);
         //turn_clockwise(sensor, 90);
         // move_forward(sensor, turn_distance);
         //turn_anticlockwise(sensor, 90);
+
+
     }
     else
     {
@@ -210,30 +222,35 @@ void move_forward(oi_t *sensor, int centimeters){
         if(sensor->bumpLeft){
             oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
 
-            move_backwards(sensor,75);
+//            move_backwards(sensor,75);
 //            turn_clockwise(sensor,86);
 //            move_forward1(sensor,100);
 //            turn_anticlockwise(sensor,86);
             uart_sendStr("hit an object with the left bumper\n");
+            oi_setWheels(0, 0);
 
             return;
 
         }else if(sensor->bumpRight){
             oi_loadSong(3, rockNumNotes, rockNotes, rockDuration);
 
-            move_backwards(sensor,75);
+            //move_backwards(sensor,75);
 //            turn_anticlockwise(sensor,86);
 //            move_forward1(sensor,100);
 //            turn_clockwise(sensor,86);
             uart_sendStr("hit an object with the right bumper\n");
+
+            oi_setWheels(0, 0);
             return;
 
         }else if(sensor->bumpLeft && sensor->bumpRight){
-            move_backwards(sensor,75);
+            //move_backwards(sensor,75);
 //            turn_clockwise(sensor,86);
 //            move_forward1(sensor,100);
 //             turn_anticlockwise(sensor,86);
              uart_sendStr("hit an object with both bumpers\n");
+
+             oi_setWheels(0, 0);
         }
         cliff(sensor);
         sum += sensor->distance;

@@ -15,10 +15,10 @@ def main():
     gui_send_message = "wait\n"
 
     canvas = tk.Canvas(window)
-    canvas.config(width=600, height=400)
+    canvas.config(width=1650, height=1200)
     canvas.pack(side=tk.LEFT)
     screen = turtle.TurtleScreen(canvas)
-    screen.bgcolor("white")
+    screen.bgcolor("brown")
 
     global cybot
     cybot = turtle.RawTurtle(screen, shape="triangle")
@@ -37,6 +37,7 @@ def main():
     tk.Button(text="Right", command=send_turn_right).pack()
     tk.Button(text="Scan 180", command=scan_180).pack()
     tk.Button(text="Scan 360", command=scan_360).pack()
+    tk.Button(text="Point the servo", command=point_servo).pack()
 
     my_thread = threading.Thread(target=socket_thread) # Creat the thread
     my_thread.start()
@@ -66,6 +67,11 @@ def scan_180():
 def scan_360():
     global gui_send_message
     gui_send_message = "p\n"
+
+def point_servo():
+    global gui_send_message
+    gui_send_message = "r\n"
+
     
 def plot_graph(cybot_stream, scan_deg):
     angle_degrees = []
@@ -101,8 +107,8 @@ def show_scan(angle_radians, distance, scan_deg):
     ax.set_ylabel('Angle (degrees)', fontsize = 14.0) # Label y axis
     ax.xaxis.set_label_coords(0.5, 0.15) # Modify location of x axis label (Typically do not need or want this)
     ax.tick_params(axis='both', which='major', labelsize=14) # set font size of tick labels
-    ax.set_rmax(0.1)                    # Saturate distance at 2.5 meters
-    ax.set_rticks([0, 20, 40, 60, 80, 110])   # Set plot "distance" tick marks at .5, 1, 1.5, 2, and 2.5 meters
+    ax.set_rmax(60)                    # Saturate distance at 2.5 meters
+    ax.set_rticks([0, 15, 30, 45, 60])   # Set plot "distance" tick marks at .5, 1, 1.5, 2, and 2.5 meters
     ax.set_rlabel_position(-22.5)     # Adjust location of the radial labels
     ax.set_thetamax(scan_deg)              # Saturate angle to 180 degrees
     if(scan_deg == 180):
@@ -133,7 +139,7 @@ def socket_thread():
     # Send some text: Either 1) Choose "Hello" or 2) have the user enter text to send
     send_message = "Hello\n"                            # 1) Hard code message to "Hello", or
     # send_message = input("Enter a message:") + '\n'   # 2) Have user enter text
-    # gui_send_message = "wait\n"  # Initialize GUI command message to wait                                
+    gui_send_message = "wait\n"  # Initialize GUI command message to wait                                
 
     cybot_stream.write(send_message.encode()) # Convert String to bytes (i.e., encode), and send data to the server
 
@@ -162,15 +168,16 @@ def socket_thread():
                     rx_message = cybot_stream.readline()
                     if not rx_message:
                         return
+                    print(rx_message.decode())
 
                 if send_message == "w\n":
                     window.after(0, cybot.forward, 5)
                 elif send_message == "s\n":
                     window.after(0, cybot.backward, 5)
                 elif send_message == "a\n":
-                    window.after(0, cybot.left, 5)
+                    window.after(0, cybot.left, 5.625)
                 elif send_message == "d\n":
-                    window.after(0, cybot.right, 5)
+                    window.after(0, cybot.right, 5.625)
 
         # Choose either: 1) Idle wait, or 2) Request a periodic status update from the Cybot
         # 1) Idle wait: for gui_send_message to be updated by the GUI

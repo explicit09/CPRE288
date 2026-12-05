@@ -1,6 +1,7 @@
 #include "common.h"
 #include "init.h"
 #include "modes.h"
+#include "servo.h"
 
 int main(void){
     init();
@@ -26,9 +27,19 @@ int main(void){
             scan_n_detect(); //SCAN 180
             uart_sendStr("end\n");
 
-
-
         }
+
+        else if (letter == 'r') //to turn the servo to the biggest obj = 90 deg
+        {
+            servo_move(90);
+            uart_sendStr("end\n");
+        }
+
+//        else if (letter == 'b') //to stop whatever the bot is doing
+//        {
+//
+//        }
+
         else
         {
             manual_drive(sensor_data, letter);
