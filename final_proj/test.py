@@ -15,7 +15,7 @@ def main():
     gui_send_message = "wait\n"
 
     canvas = tk.Canvas(window)
-    canvas.config(width=1650, height=1200)
+    canvas.config(width=1650, height=1650)
     canvas.pack(side=tk.LEFT)
     screen = turtle.TurtleScreen(canvas)
     screen.bgcolor("brown")

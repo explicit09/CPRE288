@@ -173,7 +173,7 @@ void correction(oi_t *sensor, int turn_distance)
 }
 
 void move_backwards(oi_t *sensor, int centimeters){
-    oi_setMotorCalibration(1.00, 1.0);
+    //oi_setMotorCalibration(0.95, 1.0);
     double sum = 0;
     oi_setWheels(-100, -100); // move forward; full speed
     while (fabs(sum) < centimeters) {
@@ -183,9 +183,9 @@ void move_backwards(oi_t *sensor, int centimeters){
     oi_setWheels(0, 0); // stop
 }
 void move_forward1(oi_t *sensor, int centimeters){
-    oi_setMotorCalibration(1.00,1.0);
+    //oi_setMotorCalibration(1,1.0);
     double sum = 0;
-    oi_setWheels(100,100);
+    oi_setWheels(100,90);
     while(sum < centimeters){
     oi_update(sensor);
     sum += sensor->distance;
@@ -195,7 +195,7 @@ void move_forward1(oi_t *sensor, int centimeters){
 
 
 void turn_clockwise(oi_t *sensor, int degrees){
-    oi_setMotorCalibration(1.00, 1.0);
+    //oi_setMotorCalibration(1.00, 1.0);
     double sum = 0;
     oi_setWheels(-50, 50);
     while (fabs(sum) <= (fabs(degrees))) {
@@ -215,7 +215,7 @@ void turn_anticlockwise(oi_t *sensor, int degrees){
     oi_setWheels(0, 0); // stop
 }
 void move_forward(oi_t *sensor, int centimeters){
-    oi_setMotorCalibration(1.00, 1.0);
+    oi_setMotorCalibration(1.0, 1.0);
     double sum = 0;
     oi_setWheels(100, 100); // move forward; full speed
     while (sum < centimeters && r ==0) {
